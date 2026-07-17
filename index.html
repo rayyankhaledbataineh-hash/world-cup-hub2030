@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your fan hub for the 2030 FIFA World Cup — host cities, venues, and a way to follow your favorite national team." />
+    <link rel="stylesheet" href="style.css" />
+    <title>2030 World Cup Fan Hub</title>
+  </head>
+
+  <body>
+
+    <!-- HEADER & NAVBAR -->
+    <header>
+      <div class="brand">
+        <span class="brand-mark">⚽</span>
+        <span class="brand-name">World Cup Hub</span>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#hostcities">Host Cities</a>
+        <a href="#followteam">Follow a Team</a>
+        <a href="#stayupdated">Stay Updated</a>
+      </nav>
+      <button id="themeToggle" type="button" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+    </header>
+
+    <!-- HERO / COUNTDOWN -->
+    <section id="hero" class="hero">
+      <p class="eyebrow">FIFA World Cup 2030 · Centenary Edition</p>
+      <h1>The World Cup is coming back to where it began.</h1>
+      <p class="hero-sub">
+        Morocco, Portugal &amp; Spain host the tournament, with centenary matches in Uruguay, Argentina
+        and Paraguay — 100 years after the very first World Cup.
+      </p>
+
+      <div id="countdown" class="countdown" aria-live="polite">
+        <div class="countdown-tile">
+          <span class="countdown-value" id="cd-days">--</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-tile">
+          <span class="countdown-value" id="cd-hours">--</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-tile">
+          <span class="countdown-value" id="cd-minutes">--</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-tile">
+          <span class="countdown-value" id="cd-seconds">--</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <p class="countdown-caption">until kickoff — June 8, 2030</p>
+
+      <div class="hero-actions">
+        <a class="button button-primary" href="#hostcities">Explore Host Cities</a>
+        <a class="button button-ghost" href="#followteam">Follow Your Team</a>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="section">
+      <h2>What to Know</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Six Countries, One Centenary</h3>
+          <p>To mark 100 years since the first World Cup, the opening matches will be played in Uruguay,
+             Argentina and Paraguay before the tournament moves to its main hosts: Morocco, Portugal and Spain.</p>
+        </div>
+        <div class="info-card">
+          <h3>June 8 – July 21, 2030</h3>
+          <p>At 44 days, this will be the longest World Cup ever held — a result of the travel required
+             between the centenary matches in South America and the main tournament across the Atlantic.</p>
+        </div>
+        <div class="info-card">
+          <h3>Format</h3>
+          <p>The exact tournament format hasn't been finalized by FIFA yet. The 48-team format used in 2026
+             is expected to continue, though a one-off expansion to 64 teams has been proposed and is still
+             under consideration.</p>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Match schedules and ticketing details haven't been announced yet — this page will get more specific
+        as FIFA confirms them.
+      </p>
+    </section>
+
+    <!-- HOST CITIES & VENUES -->
+    <section id="hostcities" class="section">
+      <h2>Host Countries &amp; Venues</h2>
+      <p class="section-sub">20 stadiums across 17 cities in six countries.</p>
+      <div id="hostRegions" class="region-grid">
+        <!-- populated by index.js -->
+      </div>
+    </section>
+
+    <!-- FOLLOW YOUR TEAM -->
+    <section id="followteam" class="section">
+      <h2>Follow Your Favorite Team</h2>
+      <p class="section-sub">
+        Star the national teams you're rooting for — your picks are saved right in this browser.
+      </p>
+
+      <div class="follow-toolbar">
+        <input type="search" id="teamSearch" placeholder="Search teams..." aria-label="Search national teams" />
+        <span id="followedCount" class="followed-count">0 teams followed</span>
+      </div>
+
+      <div id="myTeams" class="my-teams" hidden>
+        <h3>Your Teams</h3>
+        <div id="myTeamsList" class="my-teams-list"></div>
+      </div>
+
+      <div id="teamGrid" class="team-grid">
+        <!-- populated by index.js -->
+      </div>
+    </section>
+
+    <!-- STAY UPDATED -->
+    <section id="stayupdated" class="section stayupdated">
+      <div class="stayupdated-left">
+        <h2>Stay Updated</h2>
+        <p>Ticket sales, the final match schedule, and host-city guides will roll out as FIFA announces them.
+           Sign up and we'll notify this list first.</p>
+      </div>
+
+      <div class="stayupdated-right">
+        <h3>Signed Up So Far (<span id="rsvpCount">3</span>)</h3>
+        <ul id="participantList">
+          <li>Ahmed Hassan <span class="team-tag">🇲🇦 Morocco</span></li>
+          <li>Sofia Martinez <span class="team-tag">🇪🇸 Spain</span></li>
+          <li>Jordan Lee <span class="team-tag">🇵🇹 Portugal</span></li>
+        </ul>
+
+        <h3>Get Notified</h3>
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="nameInput">Full Name</label>
+            <input type="text" id="nameInput" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" placeholder="your@email.com" />
+          </div>
+          <div class="field">
+            <label for="teamInput">Favorite Team</label>
+            <input type="text" id="teamInput" placeholder="e.g. Morocco, Spain" />
+          </div>
+          <button type="submit" class="button button-primary">Sign Me Up</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Host city and date info sourced from FIFA and public reporting as of mid-2026 — details may still
+        change ahead of the official announcement. Built as a fan project, not affiliated with FIFA.
+      </p>
+    </footer>
+
+    <!-- SIGNUP SUCCESS MODAL -->
+    <div id="rsvpModal" class="modal-overlay">
+      <div class="modal-box">
+        <div id="modalTrophy" class="modal-trophy">🏆</div>
+        <h2 id="modalMessage"></h2>
+        <p id="modalSubMessage"></p>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
