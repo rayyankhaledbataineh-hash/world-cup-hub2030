@@ -18,19 +18,19 @@
 }
 
 body.dark-theme {
-  --bg: #170D0D;
-  --surface: #241414;
-  --surface-alt: #2E1917;
-  --text: #F4E9DD;
-  --text-muted: #C9AFA0;
+  --bg: #120D0D;
+  --surface: #221718;
+  --surface-alt: #2C1D1E;
+  --text: #F5EDE6;
+  --text-muted: #BBA79D;
   --primary: #F2C78B;
   --primary-light: #F6D6A8;
-  --header-bg: #0D0606;
+  --header-bg: #0A0607;
   --accent: #E8B54D;
   --accent-hover: #F2C878;
-  --green: #3FA968;
-  --border: #3A2420;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --green: #45B876;
+  --border: #453032;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- BASE ---------- */
@@ -472,10 +472,27 @@ body.dark-theme .button-ghost {
 .stayupdated-right {
   flex: 2;
   min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.update-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.update-card h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
 }
 
 #participantList {
   padding-left: 0;
+  margin-bottom: 0;
   list-style: none;
 }
 
@@ -487,13 +504,21 @@ body.dark-theme .button-ghost {
   border-bottom: 1px solid var(--border);
 }
 
+#participantList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 .team-tag {
   color: var(--text-muted);
   font-size: 0.85rem;
 }
 
-.field {
-  margin-bottom: 12px;
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .field label {
@@ -509,14 +534,9 @@ body.dark-theme .button-ghost {
   border: 1px solid var(--border);
   border-radius: 8px;
   width: 100%;
-  max-width: 320px;
-  background-color: var(--surface);
+  background-color: var(--surface-alt);
   color: var(--text);
   font-size: 0.95rem;
-}
-
-#rsvpForm button {
-  margin-top: 8px;
 }
 
 .invalid-input {
