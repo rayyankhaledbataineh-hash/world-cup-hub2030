@@ -1,33 +1,35 @@
-/* ---------- THEME TOKENS ---------- */
+/* ---------- THEME TOKENS ----------
+   Palette drawn from the 2030 host nations: Morocco (red/green),
+   Portugal (red/green/gold) and Spain (red/gold). */
 :root {
-  --bg: #F6F3EC;
+  --bg: #FAF3E9;
   --surface: #FFFFFF;
-  --surface-alt: #EFEAE0;
-  --text: #17233B;
-  --text-muted: #55617A;
-  --primary: #0F2A4A;
-  --primary-light: #1C4C82;
-  --header-bg: #0F2A4A;
-  --accent: #FF6B4D;
-  --accent-hover: #E85536;
-  --teal: #00A99A;
-  --border: #E1DACB;
-  --shadow: 0 10px 30px rgba(15, 42, 74, 0.08);
+  --surface-alt: #F1E4D3;
+  --text: #2B1414;
+  --text-muted: #6E5B52;
+  --primary: #8C1D28;
+  --primary-light: #B23244;
+  --header-bg: #6B141F;
+  --accent: #D9A441;
+  --accent-hover: #C08F34;
+  --green: #1B7A43;
+  --border: #E5D2B8;
+  --shadow: 0 10px 30px rgba(140, 29, 40, 0.1);
 }
 
 body.dark-theme {
-  --bg: #0B1220;
-  --surface: #131C2E;
-  --surface-alt: #1A2438;
-  --text: #ECEFF6;
-  --text-muted: #A3ACC2;
-  --primary: #A9C6EC;
-  --primary-light: #7FB0E8;
-  --header-bg: #060B16;
-  --accent: #FF8567;
-  --accent-hover: #FF9E85;
-  --teal: #3FD6C4;
-  --border: #263252;
+  --bg: #170D0D;
+  --surface: #241414;
+  --surface-alt: #2E1917;
+  --text: #F4E9DD;
+  --text-muted: #C9AFA0;
+  --primary: #F2C78B;
+  --primary-light: #F6D6A8;
+  --header-bg: #0D0606;
+  --accent: #E8B54D;
+  --accent-hover: #F2C878;
+  --green: #3FA968;
+  --border: #3A2420;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
@@ -365,9 +367,9 @@ body.dark-theme .button-ghost {
 }
 
 .followed-count {
-  color: var(--text-muted);
+  color: var(--green);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .my-teams {
@@ -375,6 +377,7 @@ body.dark-theme .button-ghost {
   border-radius: 16px;
   padding: 18px 22px;
   margin-bottom: 24px;
+  border-left: 4px solid var(--green);
 }
 
 .my-teams h3 {
@@ -390,11 +393,12 @@ body.dark-theme .button-ghost {
 
 .my-team-chip {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--green);
+  color: var(--green);
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .team-grid {
@@ -450,7 +454,7 @@ body.dark-theme .button-ghost {
 }
 
 .star-button.is-active {
-  color: var(--accent);
+  color: var(--green);
 }
 
 /* ---------- STAY UPDATED ---------- */
