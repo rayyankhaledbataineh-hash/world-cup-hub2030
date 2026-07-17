@@ -104,6 +104,10 @@ function formatCapacity(n) {
   return n.toLocaleString("en-US");
 }
 
+function mapsUrl(stadium, city) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${stadium}, ${city}`)}`;
+}
+
 const hostRegionsContainer = document.getElementById("hostRegions");
 
 hostRegions.forEach((region) => {
@@ -122,7 +126,10 @@ hostRegions.forEach((region) => {
           (c) => `
         <li>
           <span class="venue-city">${c.city}</span>
-          <span class="venue-name">${c.stadium} (${formatCapacity(c.capacity)})</span>
+          <span class="venue-name">
+            <a href="${mapsUrl(c.stadium, c.city)}" target="_blank" rel="noopener noreferrer">${c.stadium} ↗</a>
+            (${formatCapacity(c.capacity)})
+          </span>
         </li>`
         )
         .join("")}
@@ -130,6 +137,43 @@ hostRegions.forEach((region) => {
   `;
 
   hostRegionsContainer.appendChild(card);
+});
+
+// --- MATCH SCHEDULE (BRACKET PREVIEW) ---
+const bracketContainer = document.getElementById("bracket");
+
+const bracketRounds = [
+  { label: "Round of 16", matchCount: 8 },
+  { label: "Quarterfinals", matchCount: 4 },
+  { label: "Semifinals", matchCount: 2 },
+  { label: "Final — Jul 21", matchCount: 1 },
+];
+
+const MATCH_HTML = `<div class="bracket-match"><div class="bracket-team">TBD</div><div class="bracket-team">TBD</div></div>`;
+const CHAMPION_HTML = `<div class="bracket-match bracket-champion"><div class="bracket-team">🏆 TBD</div></div>`;
+
+bracketRounds.forEach((round, roundIndex) => {
+  const roundEl = document.createElement("div");
+  roundEl.className = "bracket-round";
+
+  const isFinal = roundIndex === bracketRounds.length - 1;
+  let matchesHtml;
+
+  if (isFinal) {
+    matchesHtml = CHAMPION_HTML;
+  } else {
+    // Pair matches up so CSS can draw a bracket connector spanning each pair.
+    matchesHtml = Array.from({ length: round.matchCount / 2 })
+      .map(() => `<div class="bracket-pair">${MATCH_HTML}${MATCH_HTML}</div>`)
+      .join("");
+  }
+
+  roundEl.innerHTML = `
+    <p class="bracket-round-label">${round.label}</p>
+    <div class="bracket-matches">${matchesHtml}</div>
+  `;
+
+  bracketContainer.appendChild(roundEl);
 });
 
 // --- FOLLOW YOUR FAVORITE TEAM ---
